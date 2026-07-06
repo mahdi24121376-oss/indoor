@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نمایش ساختمان 3D</title>
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Tahoma, sans-serif;
+      background: #111;
+    }
+
+    model-viewer {
+      width: 100vw;
+      height: 100vh;
+      background: #f2f2f2;
+    }
+
+    .controls {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      border: 0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .hint {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      background: rgba(0,0,0,0.65);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hint">برای چرخش، زوم و جابجایی طبقه از دکمه‌ها استفاده کن</div>
+
+  <model-viewer
+    id="viewer"
+    src="tower_house_design.glb"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    shadow-intensity="1"
+    exposure="1"
+    camera-orbit="0deg 75deg 22m"
+    camera-target="0m 0m 0m"
+    alt="Tower House Design">
+
+    <button slot="ar-button" style="display:none;">View in AR</button>
+  </model-viewer>
+
+  <div class="controls">
+    <button onclick="goFloor('bottom')">طبقه پایین</button>
+    <button onclick="goFloor('middle')">طبقه وسط</button>
+    <button onclick="goFloor('top')">طبقه بالا</button>
+    <button onclick="resetView()">نمای کلی</button>
+  </div>
+
+  <script>
+    const viewer = document.getElementById('viewer');
+
+    function goFloor(floor) {
+      if (floor === 'bottom') {
+        viewer.cameraTarget = "0m -5.5m 0m";
+        viewer.cameraOrbit = "0deg 75deg 4m";
+      } else if (floor === 'middle') {
+        viewer.cameraTarget = "0m 0m 0m";
+        viewer.cameraOrbit = "0deg 75deg 4m";
+      } else if (floor === 'top') {
+        viewer.cameraTarget = "0m 5.5m 0m";
+        viewer.cameraOrbit = "0deg 75deg 4m";
+      }
+    }
+
+    function resetView() {
+      viewer.cameraTarget = "0m 0m 0m";
+      viewer.cameraOrbit = "0deg 75deg 22m";
+    }
+  </script>
+</body>
+</html>
